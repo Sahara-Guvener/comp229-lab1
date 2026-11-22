@@ -8,6 +8,8 @@ import projectRoutes from "./backend/routes/projectRoutes.js";
 import qualificationRoutes from "./backend/routes/qualificationRoutes.js";
 import userRoutes from "./backend/routes/userRoutes.js";
 
+import cors from "cors";
+
 dotenv.config();
 
 const app = express();
@@ -15,6 +17,7 @@ const PORT = 5000;
 
 connectDB();
 
+app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {

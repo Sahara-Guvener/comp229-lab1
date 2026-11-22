@@ -377,3 +377,13 @@ main {
   border: none;
   cursor: pointer;
 }
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-container .contact-form {
+  width: 100%;
+  max-width: 440px;
+}

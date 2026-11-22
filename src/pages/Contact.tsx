@@ -27,11 +27,24 @@ function Contact() {
 
   // Captures the form submission and redirects the user back to the Home page
 
-  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    // Displays the submitted form data for demonstration purposes
-    console.log(formData);
+    const response = await fetch("http://localhost:5000/api/contacts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        firstname: formData.firstName,
+        lastname: formData.lastName,
+        email: formData.email,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to submit contact form");
+    }
 
     navigate("/");
   };

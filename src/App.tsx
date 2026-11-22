@@ -7,8 +7,24 @@ import Projects from "./pages/Projects";
 import Education from "./pages/Education";
 import Services from "./pages/Services";
 import Contact from "./pages/Contact";
+import SignUp from "./pages/SignUp";
+import SignIn from "./pages/SignIn";
+import Admin from "./pages/Admin";
 
 function App() {
+  const handleSignOut = async () => {
+    await fetch("http://localhost:5000/auth/signout");
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    window.location.href = "/";
+  };
+
+  const storedUser = localStorage.getItem("user");
+  const user = storedUser ? JSON.parse(storedUser) : null;
+  const isAdmin = user?.role === "admin";
+
   return (
     <>
       {/* Main navigation shared across all portfolio pages */}
@@ -34,6 +50,27 @@ function App() {
           <li>
             <Link to="/contact">Contact</Link>
           </li>
+          {isAdmin && (
+            <li>
+              <Link to="/admin">Admin</Link>
+            </li>
+          )}
+          {user ? (
+            <li>
+              <button onClick={handleSignOut} className="nav-link">
+                Sign Out
+              </button>
+            </li>
+          ) : (
+            <>
+              <li>
+                <Link to="/signin">Sign In</Link>
+              </li>
+              <li>
+                <Link to="/signup">Sign Up</Link>
+              </li>
+            </>
+          )}
         </ul>
       </nav>
 
@@ -46,6 +83,9 @@ function App() {
           <Route path="/education" element={<Education />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/admin" element={<Admin />} />
         </Routes>
       </main>
     </>

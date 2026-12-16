@@ -13,7 +13,7 @@ import Admin from "./pages/Admin";
 
 function App() {
   const handleSignOut = async () => {
-    await fetch("http://localhost:5000/auth/signout");
+    await fetch("https://comp229-lab1-3vau.onrender.com/auth/signout");
 
     localStorage.removeItem("token");
     localStorage.removeItem("user");

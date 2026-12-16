@@ -21,7 +21,7 @@ function SignIn() {
   const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const response = await fetch("http://localhost:5000/auth/signin", {
+    const response = await fetch("https://comp229-lab1-3vau.onrender.com/auth/signin", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

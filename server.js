@@ -32,6 +32,6 @@ app.use("/api/qualifications", qualificationRoutes);
 app.use("/api/users", userRoutes);
 app.use("/auth", authRoutes);
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server is running on port ${PORT}`);
 });

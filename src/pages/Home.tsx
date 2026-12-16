@@ -12,6 +12,11 @@ function Home() {
           applications.
         </p>
 
+        <p className="home-intro">
+          This portfolio is continuously updated as I build new projects and
+          skills.
+        </p>
+
         <h2>My Mission</h2>
 
         <p className="mission-statement">
